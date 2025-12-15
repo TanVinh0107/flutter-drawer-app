@@ -1,118 +1,159 @@
 import 'package:flutter/material.dart';
 
+// ===== IMPORT CÁC BÀI =====
+import 'bai1/lakes_page.dart';
+import 'bai2/classroom_page.dart';
+import 'bai3_1/travel_home_page.dart';
+import 'bai3_2/hotel_list_page.dart' as bai3_2;
+import 'bai4_1/color_changer_page.dart';
+import 'bai4_2/counter_page.dart';
+import 'bai4_3/countdown_page.dart';
+import 'bai5_1/register_page.dart';
+import 'bai5_2/login_page.dart' as bai5_2;
+import 'bai6/pages/shop_home_page.dart' as bai6;
+import 'bai7/pages/product_list_page.dart' as bai7;
+import 'bai8/pages/login_page.dart';
+
 void main() {
-  runApp(ClassroomApp());
+  runApp(const MyApp());
 }
 
-class ClassroomApp extends StatelessWidget {
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Classroom Style Drawer',
+      title: 'Flutter Projects',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.green,
+          seedColor: Colors.blue,
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: Color(0xfff8fafc),
+        scaffoldBackgroundColor: Colors.white,
       ),
-      home: ClassroomHome(),
+      home: const ClassroomHome(),
     );
   }
 }
 
 class ClassroomHome extends StatefulWidget {
+  const ClassroomHome({super.key});
+
   @override
-  _ClassroomHomeState createState() => _ClassroomHomeState();
+  State<ClassroomHome> createState() => _ClassroomHomeState();
 }
 
-class _ClassroomHomeState extends State<ClassroomHome> with SingleTickerProviderStateMixin {
-  int selectedIndex = 0;
-  int selectedImageIndex = 0;
-  late AnimationController _animationController;
-  late Animation<double> _scaleAnimation;
-  late Animation<double> _fadeAnimation;
+class _ClassroomHomeState extends State<ClassroomHome> {
+  int selectedLessonIndex = 0;
+  int selectedVariantIndex = 0;
+  Widget? _currentPage;
 
   final List<Map<String, dynamic>> lessons = [
     {
-      "title": "Bài tập 1: Mô tả địa danh",
-      "description": "",
-      "color": Colors.blue.shade50,
-      "iconColor": Colors.blue,
-      "images": [
-        "assets/images/bt1.jpg",
+      "title": "Bài 1: Mô tả địa danh",
+      "color": Colors.blue,
+      "icon": Icons.landscape,
+      "variants": [
+        {
+          "title": "Bài 1",
+          "page": const LakesPage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 2: Giao diện classroom",
-      "description": "",
-      "color": Colors.green.shade50,
-      "iconColor": Colors.green,
-      "images": [
-        "assets/images/bt2.jpg",
+      "title": "Bài 2: Classroom UI",
+      "color": Colors.green,
+      "icon": Icons.school,
+      "variants": [
+        {
+          "title": "Bài 2",
+          "page": const ClassroomPage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 3: Giao diện Travel",
-      "description": "",
-      "color": Colors.orange.shade50,
-      "iconColor": Colors.orange,
-      "images": [
-        "assets/images/bt3_1.jpg",
-        "assets/images/bt3_2.jpg",
-
+      "title": "Bài 3: Travel App",
+      "color": Colors.orange,
+      "icon": Icons.flight,
+      "variants": [
+        {
+          "title": "Bài 3.1",
+          "page": const TravelHomePage(),
+        },
+        {
+          "title": "Bài 3.2",
+          "page": const bai3_2.HotelListPage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 4: Đổi màu nền,...",
-      "description": "",
-      "color": Colors.purple.shade50,
-      "iconColor": Colors.purple,
-      "images": [
-        "assets/images/bt4_1.png",
-        "assets/images/bt4_2.png",
-        "assets/images/bt4_3.png",
+      "title": "Bài 4: State cơ bản",
+      "color": Colors.purple,
+      "icon": Icons.toggle_on,
+      "variants": [
+        {
+          "title": "Bài 4.1 - Đổi màu",
+          "page": const ColorChangerPage(),
+        },
+        {
+          "title": "Bài 4.2 - Counter",
+          "page": const CounterPage(),
+        },
+        {
+          "title": "Bài 4.3 - Countdown",
+          "page": const CountdownPage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 5: Đăng ký đăng nhập",
-      "description": "",
-      "color": Colors.teal.shade50,
-      "iconColor": Colors.teal,
-      "images": [
-        "assets/images/bt5_1.jpg",
-        "assets/images/bt5_2.jpg",
+      "title": "Bài 5: Form đăng ký",
+      "color": Colors.teal,
+      "icon": Icons.person_add,
+      "variants": [
+        {
+          "title": "Bài 5.1",
+          "page": const RegisterPage(),
+        },
+        {
+          "title": "Bài 5.2",
+          "page": const bai5_2.LoginPage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 6: Shopee",
-      "description": "",
-      "color": Colors.teal.shade50,
-      "iconColor": Colors.teal,
-      "images": [
-        "assets/images/bt6.png",
+      "title": "Bài 6: Shopee FakeStore",
+      "color": Colors.red,
+      "icon": Icons.shopping_cart,
+      "variants": [
+        {
+          "title": "Bài 6",
+          "page": const bai6.ShopHomePage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 7: Chi tiết sản phẩm",
-      "description": "",
-      "color": Colors.teal.shade50,
-      "iconColor": Colors.teal,
-      "images": [
-        "assets/images/bt7_1.png",
-        "assets/images/bt7_2.png",
+      "title": "Bài 7: Chi tiết sản phẩm",
+      "color": Colors.pink,
+      "icon": Icons.shopping_bag,
+      "variants": [
+        {
+          "title": "Bài 7",
+          "page": bai7.ProductListPage(),
+        }
       ],
     },
     {
-      "title": "Bài tập 8: Login API",
-      "description": "",
-      "color": Colors.teal.shade50,
-      "iconColor": Colors.teal,
-      "images": [
-        "assets/images/bt8_1.png",
-        "assets/images/bt8_2.png",
+      "title": "Bài 8: Login API",
+      "color": Colors.indigo,
+      "icon": Icons.lock,
+      "variants": [
+        {
+          "title": "Bài 8",
+          "page": const LoginPage(),
+        }
       ],
     },
   ];
@@ -120,833 +161,230 @@ class _ClassroomHomeState extends State<ClassroomHome> with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: Duration(milliseconds: 400),
-    );
-    
-    _scaleAnimation = Tween<double>(begin: 0.95, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeOutBack,
-      ),
-    );
-    
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOut,
-      ),
-    );
-    
-    _animationController.forward();
+    // Mặc định mở bài 1 variant 1
+    _currentPage = lessons[0]["variants"][0]["page"];
   }
 
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
-  void _changeLesson(int index) {
+  void _selectLesson(int lessonIndex, [int variantIndex = 0]) {
     setState(() {
-      selectedIndex = index;
-      selectedImageIndex = 0;
-      _animationController.reset();
-      _animationController.forward();
-    });
-    Navigator.of(context).pop();
-  }
-
-  void _nextImage() {
-    setState(() {
-      if (selectedImageIndex < lessons[selectedIndex]["images"].length - 1) {
-        selectedImageIndex++;
-        _animationController.reset();
-        _animationController.forward();
-      }
-    });
-  }
-
-  void _previousImage() {
-    setState(() {
-      if (selectedImageIndex > 0) {
-        selectedImageIndex--;
-        _animationController.reset();
-        _animationController.forward();
-      }
+      selectedLessonIndex = lessonIndex;
+      selectedVariantIndex = variantIndex;
+      _currentPage = lessons[lessonIndex]["variants"][variantIndex]["page"];
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentLesson = lessons[selectedIndex];
-    final images = currentLesson["images"] as List<String>;
-    final hasMultipleImages = images.length > 1;
-
+    final currentLesson = lessons[selectedLessonIndex];
+    final currentVariant = currentLesson["variants"][selectedVariantIndex];
+    
     return Scaffold(
       drawer: _buildDrawer(),
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        title: AnimatedSwitcher(
-          duration: Duration(milliseconds: 300),
-          child: Text(
-            currentLesson["title"],
-            key: ValueKey<int>(selectedIndex),
-            style: TextStyle(
-              color: Colors.black87,
-              fontWeight: FontWeight.w700,
-              fontSize: 18,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              currentLesson["title"],
+              style: const TextStyle(
+                color: Colors.black87,
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
+            if (currentLesson["variants"].length > 1)
+              Text(
+                currentVariant["title"],
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
+              ),
+          ],
         ),
         leading: Builder(
-          builder: (context) => Container(
-            margin: EdgeInsets.only(left: 8),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.grey.shade100,
-            ),
-            child: IconButton(
-              icon: Icon(Icons.menu_rounded, color: Colors.black87),
-              onPressed: () => Scaffold.of(context).openDrawer(),
-            ),
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.menu, color: Colors.black87),
+            onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
-        actions: [
+      ),
+      body: _currentPage,
+    );
+  }
+
+  Widget _buildDrawer() {
+    return Drawer(
+      width: 300,
+      child: Column(
+        children: [
+          // Header
           Container(
-            margin: EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.grey.shade100,
+            padding: const EdgeInsets.fromLTRB(20, 50, 20, 20),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Flutter Vinh Drawer",
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  "Tổng hợp bài tập",
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
             ),
-            child: IconButton(
-              icon: Icon(Icons.account_circle_rounded, color: Colors.green),
-              onPressed: () {},
+          ),
+
+          // Danh sách bài học
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              itemCount: lessons.length,
+              itemBuilder: (context, lessonIndex) {
+                final lesson = lessons[lessonIndex];
+                final variants = lesson["variants"] as List;
+                
+                return _buildLessonItem(lesson, lessonIndex, variants);
+              },
             ),
           ),
         ],
       ),
+    );
+  }
 
-      body: ScaleTransition(
-        scale: _scaleAnimation,
-        child: FadeTransition(
-          opacity: _fadeAnimation,
+  Widget _buildLessonItem(
+    Map<String, dynamic> lesson, 
+    int lessonIndex, 
+    List<dynamic> variants
+  ) {
+    final isSelected = selectedLessonIndex == lessonIndex;
+    
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Header bài học
+        GestureDetector(
+          onTap: () {
+            // Nếu bài này đang chọn, không làm gì
+            // Nếu chưa chọn, chọn variant đầu tiên
+            if (!isSelected) {
+              _selectLesson(lessonIndex, 0);
+              Navigator.pop(context);
+            }
+          },
           child: Container(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: isSelected ? lesson["color"].withOpacity(0.1) : Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
               children: [
-                // Header với mô tả
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
-                    color: currentLesson["color"],
-                    borderRadius: BorderRadius.circular(20),
+                    color: lesson["color"],
+                    borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          Icons.assignment_rounded,
-                          color: currentLesson["iconColor"],
-                          size: 28,
-                        ),
-                      ),
-                      SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              currentLesson["title"],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              currentLesson["description"],
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey.shade700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (hasMultipleImages)
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            "Ảnh ${selectedImageIndex + 1}/${images.length}",
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-
-                SizedBox(height: 24),
-
-                // PHẦN QUAN TRỌNG: Container cho ảnh với Expanded và không giới hạn
-                Expanded(
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
-                          blurRadius: 20,
-                          offset: Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
-                      child: Stack(
-                        children: [
-                          // Ảnh chính với fit: BoxFit.contain để xem toàn bộ
-                          InteractiveViewer(
-                            panEnabled: true,
-                            scaleEnabled: true,
-                            minScale: 0.5,
-                            maxScale: 3.0,
-                            child: Image.asset(
-                              images[selectedImageIndex],
-                              fit: BoxFit.contain,
-                              width: double.infinity,
-                              height: double.infinity,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color: currentLesson["color"],
-                                  child: Center(
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Icon(
-                                          Icons.image_not_supported_rounded,
-                                          size: 80,
-                                          color: Colors.grey.shade400,
-                                        ),
-                                        SizedBox(height: 16),
-                                        Text(
-                                          "Không tìm thấy ảnh",
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            color: Colors.grey.shade500,
-                                          ),
-                                        ),
-                                        SizedBox(height: 8),
-                                        Text(
-                                          images[selectedImageIndex],
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: Colors.grey.shade400,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-
-                          // Nút điều hướng ảnh
-                          if (hasMultipleImages) ...[
-                            // Nút previous
-                            if (selectedImageIndex > 0)
-                              Positioned(
-                                left: 16,
-                                top: 0,
-                                bottom: 0,
-                                child: Center(
-                                  child: Container(
-                                    width: 44,
-                                    height: 44,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.9),
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
-                                          blurRadius: 8,
-                                          offset: Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: IconButton(
-                                      icon: Icon(Icons.chevron_left_rounded,
-                                          color: Colors.black87),
-                                      onPressed: _previousImage,
-                                    ),
-                                  ),
-                                ),
-                              ),
-
-                            // Nút next
-                            if (selectedImageIndex < images.length - 1)
-                              Positioned(
-                                right: 16,
-                                top: 0,
-                                bottom: 0,
-                                child: Center(
-                                  child: Container(
-                                    width: 44,
-                                    height: 44,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.9),
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
-                                          blurRadius: 8,
-                                          offset: Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: IconButton(
-                                      icon: Icon(Icons.chevron_right_rounded,
-                                          color: Colors.black87),
-                                      onPressed: _nextImage,
-                                    ),
-                                  ),
-                                ),
-                              ),
-
-                            // Indicator dots
-                            Positioned(
-                              bottom: 20,
-                              left: 0,
-                              right: 0,
-                              child: Center(
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 12, vertical: 8),
-                                  decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.3),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: List.generate(
-                                      images.length,
-                                      (index) => GestureDetector(
-                                        onTap: () {
-                                          setState(() {
-                                            selectedImageIndex = index;
-                                            _animationController.reset();
-                                            _animationController.forward();
-                                          });
-                                        },
-                                        child: Container(
-                                          width: 8,
-                                          height: 8,
-                                          margin: EdgeInsets.symmetric(
-                                              horizontal: 4),
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: selectedImageIndex == index
-                                                ? Colors.white
-                                                : Colors.white.withOpacity(0.5),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                // Thumbnail của các ảnh
-                if (hasMultipleImages && images.length > 1) ...[
-                  SizedBox(height: 16),
-                  Container(
-                    height: 80,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: images.length,
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              selectedImageIndex = index;
-                              _animationController.reset();
-                              _animationController.forward();
-                            });
-                          },
-                          child: Container(
-                            width: 100,
-                            margin: EdgeInsets.only(right: 12),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: selectedImageIndex == index
-                                    ? currentLesson["iconColor"]
-                                    : Colors.transparent,
-                                width: 2,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 6,
-                                  offset: Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Image.asset(
-                                images[index],
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.broken_image_rounded,
-                                        color: Colors.grey.shade400,
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-
-                // Footer với progress
-                SizedBox(height: 24),
-                Container(
-                  padding: EdgeInsets.all(20),
-                  decoration: BoxDecoration(
+                  child: Icon(
+                    lesson["icon"],
+                    size: 18,
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 10,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Tiến độ hoàn thành",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
-                            ),
-                          ),
-                          Text(
-                            "${((selectedIndex + 1) / lessons.length * 100).toInt()}%",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.green,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 12),
-                      LinearProgressIndicator(
-                        value: (selectedIndex + 1) / lessons.length,
-                        backgroundColor: Colors.grey.shade200,
-                        color: Colors.green,
-                        minHeight: 8,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      SizedBox(height: 12),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Bài ${selectedIndex + 1}/${lessons.length}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                          Text(
-                            "Ảnh ${selectedImageIndex + 1}/${images.length}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
                   ),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ---------------- DRAWER -------------------
-  Widget _buildDrawer() {
-    return Drawer(
-      width: 320,
-      elevation: 0,
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(
-            right: BorderSide(
-              color: Colors.grey.shade200,
-              width: 1,
-            ),
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(24, 24, 24, 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.green.shade50,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            Icons.school_rounded,
-                            color: Colors.green,
-                            size: 28,
-                          ),
-                        ),
-                        SizedBox(width: 12),
-                        Text(
-                          "Vinh Drawer",
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      "App chứa kết quả bài tập",
-                      style: TextStyle(
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: _drawerItem(
-                  icon: Icons.home_rounded,
-                  text: "Trang chủ",
-                  isSelected: true,
-                  onTap: () {},
-                ),
-              ),
-
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 16, horizontal: 24),
-                child: Divider(color: Colors.grey.shade200, height: 1),
-              ),
-
-              Padding(
-                padding: EdgeInsets.only(left: 24, right: 16, bottom: 8),
-                child: Text(
-                  "BÀI HỌC ĐÃ ĐĂNG KÝ",
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.grey.shade600,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
-
-              Expanded(
-                child: ListView.builder(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  itemCount: lessons.length,
-                  itemBuilder: (context, index) {
-                    final lesson = lessons[index];
-                    return _classItem(
-                      title: lesson["title"],
-                      description: lesson["description"],
-                      color: lesson["iconColor"],
-                      imageCount: (lesson["images"] as List).length,
-                      isSelected: index == selectedIndex,
-                      onTap: () => _changeLesson(index),
-                    );
-                  },
-                ),
-              ),
-
-              Container(
-                padding: EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade50,
-                  border: Border(
-                    top: BorderSide(
-                      color: Colors.grey.shade200,
-                      width: 1,
-                    ),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor: Colors.green.shade100,
-                      child: Icon(
-                        Icons.person_rounded,
-                        color: Colors.green,
-                      ),
-                    ),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Người dùng",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
-                            ),
-                          ),
-                          Text(
-                            "student@example.com",
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(
-                        Icons.logout_rounded,
-                        color: Colors.grey.shade500,
-                        size: 20,
-                      ),
-                      onPressed: () {},
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _drawerItem({
-    required IconData icon,
-    required String text,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
-        color: isSelected ? Colors.green.shade50 : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              Icon(
-                icon,
-                size: 22,
-                color: isSelected ? Colors.green : Colors.grey.shade700,
-              ),
-              SizedBox(width: 16),
-              Text(
-                text,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  color: isSelected ? Colors.green : Colors.grey.shade700,
-                ),
-              ),
-              if (isSelected) ...[
-                Spacer(),
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.green,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _classItem({
-    required String title,
-    required String description,
-    required Color color,
-    required int imageCount,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
-        color: isSelected ? Colors.green.shade50 : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
-        border: isSelected
-            ? Border.all(color: Colors.green.shade100, width: 1.5)
-            : null,
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.9),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Center(
+                const SizedBox(width: 12),
+                Expanded(
                   child: Text(
-                    title.substring(0, 1),
+                    lesson["title"],
                     style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
+                      fontSize: 15,
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                      color: isSelected ? lesson["color"] : Colors.black87,
                     ),
                   ),
                 ),
-              ),
-              SizedBox(width: 16),
-
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                        color: Colors.black87,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.photo_rounded,
-                          size: 12,
-                          color: Colors.grey.shade500,
-                        ),
-                        SizedBox(width: 4),
-                        Text(
-                          "$imageCount ảnh",
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: Colors.grey.shade500,
-                          ),
-                        ),
-                        SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            description,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey.shade600,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-
-              if (isSelected)
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.green,
+                if (isSelected)
+                  Icon(
+                    Icons.expand_less,
+                    color: lesson["color"],
+                    size: 18,
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
+
+        // Danh sách variants (nếu có nhiều hơn 1)
+        if (isSelected && variants.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(left: 44, top: 4),
+            child: Column(
+              children: List.generate(
+                variants.length,
+                (variantIndex) {
+                  final variant = variants[variantIndex];
+                  final isVariantSelected = selectedVariantIndex == variantIndex;
+                  
+                  return GestureDetector(
+                    onTap: () {
+                      _selectLesson(lessonIndex, variantIndex);
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      margin: const EdgeInsets.only(bottom: 4),
+                      decoration: BoxDecoration(
+                        color: isVariantSelected 
+                            ? lesson["color"].withOpacity(0.15) 
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 6,
+                            height: 6,
+                            margin: const EdgeInsets.only(right: 12),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: isVariantSelected 
+                                  ? lesson["color"] 
+                                  : Colors.grey.shade400,
+                            ),
+                          ),
+                          Text(
+                            variant["title"],
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: isVariantSelected 
+                                  ? lesson["color"] 
+                                  : Colors.grey.shade700,
+                              fontWeight: isVariantSelected 
+                                  ? FontWeight.w500 
+                                  : FontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
